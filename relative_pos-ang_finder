@@ -1,0 +1,30 @@
+@name shitbox/Relative POS-ANG finder
+@persist [O Ent]:entity RoundOffset AngRound
+
+#To use this E2, simply leave it on the ground somewhere. No config or setup needed.
+#Right click an entity with the pistol and right click another entity to get the 1st entity's position and angles relative to the 2nd entity.
+#For example, if you want the relative pos and angle of a locomotive's headlight, right-click the headlight before right-clicking the locomotive.
+
+#If you really want, you can offset which digit the E2 rounds with the below variables. Increase it to round decimals, decrease to round integers.
+PosRound = 0#Default 0 (Round 123.1078 -> 123.11)
+AngRound = 2#Default 2(Round 96.71 -> 96.7)
+
+if(dupefinished()){reset()}
+if(first()){
+    O = owner()
+    Ent = _NO_ENTITY
+}
+
+event keyPressed(Ply:entity, Key:string, Down:number, Bind:string){
+    if(Ply == O & O:weapon():getClass() == "weapon_pistol" & Bind == "attack2" & Down){
+        let AimEnt = O:aimEntity()
+        if(Ent:isValid()){
+            print(round(AimEnt:toLocal(Ent:pos())),PosRound)
+            print(round(AimEnt:toLocal(Ent:angles())),AngRound)
+            Ent = _NO_ENTITY
+        }else{
+            Ent = AimEnt
+            print(AimEnt:toString() + " selected for relative pos & ang scanning")
+        }
+    }
+}
