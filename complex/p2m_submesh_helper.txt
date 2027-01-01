@@ -58,9 +58,9 @@ if(first()){
     
     
     Keys = table(
-        "select" = "mouse_left",
-        "scrollUp" = "mouse_right",
-        "scrollDn" = "r"
+        "select" = "mouse_right",
+        "scrollUp" = "mouse_wheel_up",
+        "scrollDn" = "mouse_wheel_down"
     )
     
     #Prints the keys you press so you can find binds more easily. Respects PrintMode.
