@@ -1,4 +1,4 @@
-@name shitbox/complex/FEC 427 Horn & Bell E2
+@name shitbox/complex/Treepyro Horn & Bell E2
 @inputs Horn Bell MainRes Locomotive:entity CStand:entity Number:string
 @outputs [StartSound EndSound]:string
 @persist SoundDis EchoDis
@@ -11,8 +11,8 @@
 #@model models/gsgtrainprops/parts/horns/leslie_rs5t.mdl
 #@model models/props_bennjo/bigboy_whistle.mdl
 
-#Welcome to FEC 427 Horn E2. By FEC 427/Tree Demoman/Tree Pyro
-#Modified from an unnamed "whistle test" E2 made by griggs, then provided to me by Seaboard
+#Welcome to Tree Pyro Horn & Bell E2. By FEC 427/Tree Demoman/Tree Pyro. Currently version v0.2
+#Modified from an unnamed "whistle test" E2 made by griggs, then provided to me by Seaboard.
 
 if(dupefinished()){reset()}
 if(first()){
@@ -24,12 +24,11 @@ if(first()){
     #/The place that you actually put sounds is at the very bottom of the config./#
     #/////////////////////////////////////////////////////////////////////////////#
     
-    #Change the color of the horn prop.
-    #For some reason, this is necessary.
-    entity():setColor(vec(250,165,75))
+    #Change the color of the horn prop. This is necessary for some reason.
+    entity():setColor(vec(255))
     
-    #In between the quotes, the steam ID of the player who is working as the conductor on your train.
-    #They will be able to hear the horn regardless of distance. Useful if you are using the horn for communications.
+    #In between the quotes, the steam ID of the player who is working as your train's conductor.
+    #They will be able to hear the horn no matter how far away they are. Useful if you are using the horn for communication.
     Conductor = findPlayerBySteamID("")
     
     #In decibels, how far away your horn can be heard. Default 80.
@@ -42,60 +41,46 @@ if(first()){
     
     #The pitch of the horn
     PitchDefault = 100
-    #What should MainRes be when the horn's pitch is at its default value?
+    #What should MainRes be when the horn's pitch is at its default value? Default 135
     FullPitchPct = 135
     
     #How long it takes (In seconds) for the loop sound to fade out. Default 0.2
-    StartFadeTime = 0.3
+    StartFadeTime = 0.2
     #How long it takes for the end sound to fade in. Default 0.2
-    EndFadeTime = 0.3
+    EndFadeTime = 0.2
     
     #Amount of time within finishing a horn blow that you can sound it again without restarting the loop sound.
     #Default 0.5. Should not be any lower than StartFadeTime. Can be disabled with 0.
     #Use higher values if the horn has a noticeably different tone at the start than the full loop (such as RS3Ls, P3s, RS3Ks)
-    FadeTimer = 0.4
+    FadeTimer = 0.5
     #How long it takes for the loop sound to come to full volume again, if the horn is sounded within the FadeTimer value. Default 0.1
     ResumeTime = 0.1
     
-    #If you let go of the horn in less than X seconds after beginning the blast, the horn will quickly fade instead of its usual behavior.
-    ShortHitTime = 0.7
+    #If you let go of the horn in less than X seconds after beginning the blast, the horn will quickly fade instead of its usual behavior. Default 0.5
+    ShortHitTime = 0.5
     
-    #How quickly the loop sound fades out after a short hit.
+    #How quickly the loop sound fades out after a short hit. Default 0.3
     ShortHitFade = 0.3
     
     #Whether or not the horn E2 should use a random sound
     RandomizeHorn = 1
     
     #The horns that the E2 uses if RandomizeHorn is set to 1.
+    #Be sure to remove the comma from the last entry of this array!
     local RandomHorns = array(
-    "2",
-    "10",
-    "14",
-    "16",
-    "21",
-    "23",
-    "28",
-    "29",
-    "32",
-    "34",
-    "38",
-    "41",
-    "43",
-    "44",
-    "45",
-    "46",
-    "48"
+    "",
+    "",
+    ""
     )
     
     #Optional. You can use this to quickly choose multiple horns if you're exclusively using one pack.
-    let Filepath = "traincraft101trainsounds/horns/rs3l_"
+    let Filepath = ""
     
-    #The end of the sound path that is the same across all loop sounds.
-    #If you're not using this, it can be substuted with ".wav" or "".
-    let StartSuffix = "_loop.wav"
+    #Optional. The end of the sound path that is the same across all loop sounds.
+    let StartSuffix = ""
     
-    #Same as above, but for end sounds. You can still substitute it with ".wav" or "" if you're not using it.
-    let EndSuffix = "_end.wav"
+    #Same as above, but for end sounds.
+    let EndSuffix = ""
     
     #The config continues, but don't touch this line
     if(!RandomizeHorn){
@@ -104,8 +89,6 @@ if(first()){
     StartSound = "traincraft101trainsounds/horns/p5_16"
     #The end sound that your horn uses, if RandomizeHorn is set to 0
     EndSound = "traincraft101trainsounds/horns/p5_16"
-    
-    OldBell = randint(0,1)
         
         
         
@@ -113,7 +96,7 @@ if(first()){
         
     #/////////////////////////////////////////////////////////////////////////////#
     #////////////////////////////End of config////////////////////////////////////#
-    #/////Do not touch anything below this line unless you know what you're doing.#
+    #/////Do not touch ANYTHING below this line unless you know what you're doing.#
     #/////////////////////////////////////////////////////////////////////////////#
     
     }else{
@@ -135,7 +118,7 @@ if(first()){
 }
 
 if(!->MainRes){
-    MainRes = 140
+    MainRes = FullPitchPct
 }
 
 if(!->Locomotive){
