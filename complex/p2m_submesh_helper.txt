@@ -1,7 +1,7 @@
 @name shitbox/complex/P2M submesh helper
 @inputs 
 @outputs T:array
-@persist [O P2M]:entity Model:string Count I BgMask Keys:table
+@persist [O P2M]:entity Model:string Count I BgMask [Keys]:table DebugKeys PrintMode
 @trigger none 
 @strict
 
@@ -9,7 +9,11 @@ if(dupefinished()){selfDestruct()}
 if(first()){
     #[
     
-    Hi my name is The Tree Demoknight and this is my P2M Submesh Helper Tool
+    
+    
+    
+    
+    Hi my name is The Tree Demoknight and this is my P2M Submesh Helper Tool, currently v0.3
     Please note that this E2 is not yet feature-complete and is subject to change
     You can make suggestions, bug reports, or contact me via the following methods:
     -GMail (unreliable): thetreedemoknight@gmail.com
@@ -18,41 +22,55 @@ if(first()){
     -Github: TreePyro
     -Steam: https://steamcommunity.com/id/railroadnut/
     
+    
+    
+    
     SETUP:
     Step 1: Spawn the model you're trying to submesh
     Step 2: Configure the bodygroups to your satisfaction (This is vital!)
     Step 3: While your crosshair is directed at the model you want to submesh, use the command "prop2mesh_debug_bodygroups"
-    Step 4: While in the console, select the text printed by the command and press Ctrl + C
-    Step 5: In the empty string below, use Ctrl + V, then insert the individual values into the config.
+    Step 4: In the chat menu, select the text printed by the command and press Ctrl + C
+    Step 5: In the empty space below, use Ctrl + V, then insert the individual values into the config.
+    
+    
+    
+    
+    !!Don't paste prop2mesh_debug_bodygroups below this line! Do plug its values into the below variables.
     ]#
     
-    ""
     Model = ""
     BgMask = 0
     Count = 0
 
+
+
     #[
     USAGE:
-    Step 1: Spawn the E2 after performing the Setup. A singular mesh should show up with the model being used and all submeshes included.
-    Step 2: While holding the .357, use the "scrollUp" and "scrollDn" keys to view different submeshes, which turn red while viewed.
-    Step 3: For submeshes you want to use, use the "select" key to save it. The mesh should turn green while viewed, and then continue showing up as a white submesh thereafter.
+    Step 1: Spawn the E2 after performing the Setup. A singular mesh should show up with your model and all its submeshes.
+    Step 2: While holding the .357 Magnum, use the "scrollUp" and "scrollDn" keys to view different submeshes, which turn red while viewed.
+    Step 3: For submeshes you want to use, use the "select" key to save it. The mesh should turn green while viewed, and then continue showing up white thereafter.
     Step 4: When you are done viewing and selecting submeshes, use the ".compile" command.
     Step 5: Copy the contents that the E2 prints and paste it into your paint scheme E2.
     Step 6: Inside the "p2mPushModel" functions of your paint scheme, insert the "Submeshes" variable as the Array argument.
     
-    NOTES:
-    - You can configure the E2's keybinds below.
-    - Submeshes are White when selected and not being viewed.
-    - Submeshes are Red when being viewed and not selected.
-    - Submeshes are Green if being viewed while selected.
-    - Submeshes are Invisible when not viewed or selected.
+    If you'd like, you can also change up how the E2 functions a little bit below.
     ]#
     
+    
     Keys = table(
-        "select" = "mouse2",
-        "scrollUp" = "mwheelup",
-        "scrollDn" = "mwheeldn"
+        "select" = "mouse_left",
+        "scrollUp" = "mouse_right",
+        "scrollDn" = "r"
     )
+    
+    #Prints the keys you press so you can find binds more easily. Respects PrintMode.
+    #Default 0
+    DebugKeys = 0
+    
+    #0 for chat, 1 for hint. The .compile command will print in chat regardless of this setting.
+    #Default 0
+    PrintMode = 1
+    
 
     #/// END OF CONFIG ///#
     #/// END OF CONFIG ///#
@@ -84,6 +102,13 @@ if(first()){
     }
 }
 
+function printer(Str:string){
+    if(!PrintMode){print(Str)}else{
+        hint(Str,4)
+    }
+}
+    
+
 function rebuild(){
     P2M:p2mRemove()
     P2M = p2mCreate(2,E:pos(),E:angles())
@@ -108,7 +133,7 @@ function rebuild(){
     }
     P2M:p2mPushModel(2,Model,OtherMeshes,vec(0),ang(0),0,0,BgMask)
     P2M:p2mSetColor(2,T[I,number] ? vec(0,255,0) : vec(255,0,0))
-    P2M:p2mSetMaterial(2,"debug/debugdrawflat")
+    P2M:p2mSetMaterial(2,T[I,number] ? "models/weapons/v_slam/new light2" : "models/weapons/v_slam/new light1")
     
     P2M:p2mBuild()
 }
@@ -121,7 +146,7 @@ event keyPressed(Ply:entity,Key:string,Down:number,_:string){
             T[I,number] = !T[I,number]
             let P = T[I,number]
             rebuild()
-            print((P ? "Added" : "Removed") + " submesh " + I + " " + (P ? "to" : "from") + " list of submeshes.")
+            printer((P ? "Added" : "Removed") + " submesh " + I + " " + (P ? "to" : "from") + " list of submeshes.")
         }
 
         #Save submesh setting and move to next submesh
@@ -132,13 +157,16 @@ event keyPressed(Ply:entity,Key:string,Down:number,_:string){
         }
         
         #Save submesh setting and move to previous submesh
-        if(Keys == Keys["scrollDn",string]){
+        if(Key == Keys["scrollDn",string]){
             I--
             if(I<1){I=Count}
             rebuild()
         }
         if(changed(I) & I){
-            print("Submesh " + I)
+            printer("Submesh " + I)
+        }
+        if(DebugKeys){
+            printer(Key)
         }
     }
 }
