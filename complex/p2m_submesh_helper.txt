@@ -69,7 +69,7 @@ if(first()){
     
     #0 for chat, 1 for hint. The .compile command will print in chat regardless of this setting.
     #Default 0
-    PrintMode = 1
+    PrintMode = 0
     
 
     #/// END OF CONFIG ///#
